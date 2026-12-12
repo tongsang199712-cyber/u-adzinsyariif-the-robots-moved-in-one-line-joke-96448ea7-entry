@@ -12,6 +12,9 @@ LINE = 'The robots moved in politely: my vacuum judges the crumbs, my kettle sug
 
 def write_entry() -> None:
     assert 1 <= len(LINE) <= 240, "the line must fit the gate"
+    assert "\n" not in LINE, "brief: one line"
+    assert LINE == " ".join(LINE.split()), "tidy: no stray or doubled spaces"
+    assert LINE.endswith("."), "brief: a complete sentence, full stop included"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
